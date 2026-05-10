@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Damon Stewart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ivory: #f0f0f0;
+        --obsidian: #131315;
+        --pink: #ff70db;
+        --orange: #f35f36;
+        --ocean: #2079a0;
+        --fog: #909da3;
+        --dark-gray: #3f5863;
+        --border: rgba(240, 240, 240, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--obsidian);
+        color: var(--ivory);
+        font-family: "Poppins", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      /* Header */
+      header {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 64px 32px 48px;
+      }
+
+      .site-label {
+        font-family: "Roboto Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--pink);
+        margin-bottom: 24px;
+      }
+
+      header h1 {
+        font-family: "DM Serif Display", serif;
+        font-size: 40px;
+        line-height: 1.1;
+        font-weight: 400;
+        margin-bottom: 16px;
+      }
+
+      header p {
+        color: var(--fog);
+        font-size: 15px;
+        max-width: 480px;
+      }
+
+      /* Nav */
+      nav {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 32px 48px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        gap: 24px;
+      }
+
+      nav a {
+        font-family: "Roboto Mono", monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--fog);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+
+      nav a:hover {
+        color: var(--ivory);
+      }
+      nav a.active {
+        color: var(--ivory);
+      }
+
+      /* Main */
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 56px 32px;
+      }
+
+      /* Draft notice */
+      .draft-notice {
+        background: rgba(255, 112, 219, 0.08);
+        border: 1px solid rgba(255, 112, 219, 0.2);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 56px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .draft-notice .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--pink);
+        flex-shrink: 0;
+      }
+
+      .draft-notice p {
+        font-family: "Roboto Mono", monospace;
+        font-size: 12px;
+        color: var(--fog);
+      }
+
+      .draft-notice p strong {
+        color: var(--pink);
+        font-weight: 500;
+      }
+
+      /* Post list */
+      .section-label {
+        font-family: "Roboto Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--fog);
+        margin-bottom: 32px;
+      }
+
+      .post-list {
+        list-style: none;
+      }
+
+      .post-list li {
+        padding: 32px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .post-list li:first-child {
+        padding-top: 0;
+      }
+
+      .post-meta {
+        font-family: "Roboto Mono", monospace;
+        font-size: 11px;
+        color: var(--fog);
+        margin-bottom: 12px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .post-tag {
+        background: rgba(240, 240, 240, 0.06);
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .post-list h2 {
+        font-family: "DM Serif Display", serif;
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.2;
+        margin-bottom: 10px;
+      }
+
+      .post-list h2 a {
+        color: var(--ivory);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+
+      .post-list h2 a:hover {
+        color: var(--pink);
+      }
+
+      .post-list p {
+        color: var(--fog);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .read-more {
+        display: inline-block;
+        margin-top: 16px;
+        font-family: "Roboto Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ocean);
+        text-decoration: none;
+      }
+
+      .read-more:hover {
+        color: var(--pink);
+      }
+
+      /* Empty state */
+      .empty-state {
+        padding: 64px 0;
+        text-align: center;
+      }
+
+      .empty-state p {
+        color: var(--fog);
+        font-size: 15px;
+      }
+
+      /* Footer */
+      footer {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 40px 32px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      footer p {
+        font-family: "Roboto Mono", monospace;
+        font-size: 11px;
+        color: var(--dark-gray);
+      }
+
+      footer a {
+        color: var(--dark-gray);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+
+      footer a:hover {
+        color: var(--fog);
+      }
+
+      /* Logo mark */
+      .logo-mark {
+        width: 24px;
+        height: 24px;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        header,
+        nav,
+        main,
+        footer {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        header h1 {
+          font-size: 32px;
+        }
+        footer {
+          flex-direction: column;
+          gap: 16px;
+          align-items: flex-start;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+          color: black;
+        }
+        .draft-notice {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="site-label">Damon Stewart</div>
+      <h1>Notes on strategy,<br />growth, and the work.</h1>
+      <p>
+        Occasional writing from a marketing operator in the nonprofit and B2B
+        space.
+      </p>
+    </header>
+
+    <nav>
+      <a href="/" class="active">Writing</a>
+      <a href="https://earnedimpact.org" target="_blank" rel="noopener"
+        >Earned Impact</a
+      >
+    </nav>
+
+    <main>
+      <div class="draft-notice">
+        <div class="dot"></div>
+        <p>
+          <strong>Draft</strong> &mdash; This site is a work in progress. Posts
+          coming.
+        </p>
+      </div>
+
+      <div class="section-label">Recent posts</div>
+
+      <ul class="post-list">
+        <!-- Posts go here. Template:
+      <li>
+        <div class="post-meta">
+          <span>May 10, 2026</span>
+          <span class="post-tag">Strategy</span>
+        </div>
+        <h2><a href="#">Post title goes here</a></h2>
+        <p>A short description or opening line from the post.</p>
+        <a href="#" class="read-more">Read &rarr;</a>
+      </li>
+      --></ul>
+
+      <div class="empty-state">
+        <p>No posts yet. Check back soon.</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Damon Stewart</p>
+      <a href="https://earnedimpact.org" target="_blank" rel="noopener">
+        <svg
+          class="logo-mark"
+          preserveAspectRatio="xMidYMid meet"
+          overflow="visible"
+          viewBox="0 0 95.1219 94.794"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g>
+            <path
+              d="M71.3443 0.000195313H74.6538C85.9545 0.000195313 95.1219 9.13708 95.1219 20.4002V74.394C95.1219 85.6571 85.9545 94.794 74.6538 94.794H71.3443V0.000195313Z"
+              fill="var(--dark-gray)"
+            />
+            <path
+              d="M59.4555 22.3882V1.32169C59.4555 0.597633 58.8674 0 58.1294 0H23.7776C10.6434 0 0 10.608 0 23.6984V71.0953C0 84.1858 10.6434 94.7938 23.7776 94.7938H58.1294C58.8558 94.7938 59.4555 94.2076 59.4555 93.4721V72.4055C59.4555 71.6815 58.8674 71.0838 58.1294 71.0838H25.1037C24.3772 71.0838 23.7776 70.4977 23.7776 69.7621V60.5448C23.7776 59.8208 24.3657 59.2231 25.1037 59.2231H58.1294C58.8558 59.2231 59.4555 58.637 59.4555 57.9014V36.8349C59.4555 36.1108 58.8674 35.5132 58.1294 35.5132H25.1037C24.3772 35.5132 23.7776 34.927 23.7776 34.1915V24.9742C23.7776 24.2501 24.3657 23.6525 25.1037 23.6525H58.1294C58.8558 23.6525 59.4555 23.0663 59.4555 22.3308V22.3882Z"
+              fill="var(--dark-gray)"
+            />
+          </g>
+        </svg>
+      </a>
+    </footer>
+  </body>
+</html>
